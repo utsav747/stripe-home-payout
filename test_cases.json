@@ -1,0 +1,106 @@
+{
+  "mode": "test",
+  "readBackOn": "2026-11-28",
+  "currency": "usd",
+  "cases": [
+    {
+      "id": "payout_scheduled",
+      "result": "not reproduced",
+      "account": "acct_1UgQNIFA72uSa3wt",
+      "reason": "The $4,200.00 payout reads back as paid, not in transit. In a run on 2026-11-27, manual test payouts went to paid within seconds. No new payout was attempted in this run.",
+      "matched": [
+        "$312.40 available",
+        "$4,200.00 payout exists"
+      ],
+      "observed": {
+        "availableCents": 31240,
+        "pendingCents": 0,
+        "payouts": [
+          {
+            "id": "po_1UgQk0FA72uSa3wtUAhJH6C2",
+            "amountCents": 420000,
+            "status": "paid",
+            "arrivalDate": "2026-11-27"
+          }
+        ]
+      }
+    },
+    {
+      "id": "pending_only",
+      "result": "reproduced",
+      "account": "platform (main) account",
+      "setup": "A test charge with an immediately available card was added on 2026-11-28 to offset the negative available balance, bringing it to $0.00.",
+      "caveats": [
+        "The account also holds a reserve for the negative_after_refund account, so the $0.00 can change if that reserve or account fees change.",
+        "Pending funds read back as available on 2026-12-04; the fixture placeholder is 2026-12-01."
+      ],
+      "observed": {
+        "availableCents": 0,
+        "pendingCents": 125000,
+        "payouts": [],
+        "connectReservedCents": 187455
+      },
+      "charges": [
+        {
+          "id": "ch_3UgibSFA72r3deaZ2ew4PNZw",
+          "amountCents": 199726,
+          "netCents": 193904,
+          "balanceStatus": "available",
+          "availableOn": "2026-11-28",
+          "description": "Test case setup: bring available balance to $0.00 for pending_only (sample data)"
+        },
+        {
+          "id": "ch_3UgPs9FA72r3deaZ2d8IzwN9",
+          "amountCents": 128764,
+          "netCents": 125000,
+          "balanceStatus": "pending",
+          "availableOn": "2026-12-04",
+          "description": "Catering order - office breakfast (sample data)"
+        }
+      ]
+    },
+    {
+      "id": "no_payout",
+      "result": "not reproduced",
+      "account": null,
+      "reason": "The earlier dedicated test account state no longer exists (replaced by negative_after_refund on 2026-11-27). No new account was created.",
+      "observed": null
+    },
+    {
+      "id": "negative_after_refund",
+      "result": "not reproduced",
+      "account": "acct_1UgQNIFA72Hbel1j",
+      "reason": "The refund and the -$1,874.55 balance exist, but no payout is canceled: both payouts read back as paid. In a run on 2026-11-27, manual test payouts went to paid within seconds, so a canceled payout was not reproduced.",
+      "matched": [
+        "-$1,874.55 available",
+        "Catering order refunded"
+      ],
+      "observed": {
+        "availableCents": -187455,
+        "pendingCents": 0,
+        "payouts": [
+          {
+            "id": "po_1UgSHLFA72Hbel1jitlxlo7f",
+            "amountCents": 153610,
+            "status": "paid",
+            "arrivalDate": "2026-11-27"
+          },
+          {
+            "id": "po_1UgSHEFA72Hbel1jfGFsL8RE",
+            "amountCents": 43545,
+            "status": "paid",
+            "arrivalDate": "2026-11-27"
+          }
+        ]
+      },
+      "refunds": [
+        {
+          "id": "re_3UgSH2FA72Hbel1j2c2aS7j5",
+          "amountCents": 231000,
+          "status": "succeeded",
+          "charge": "ch_3UgSH2FA72Hbel1j2X2E5JU5"
+        }
+      ]
+    }
+  ]
+}

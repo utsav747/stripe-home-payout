@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Stripe Home — payday ranking</title>
+<style>
+
+*{box-sizing:border-box;margin:0;padding:0}
+body{min-width:320px;background:#fff;color:#1A2C44;font:14px/20px "SF Pro Text","SF Pro",-apple-system,BlinkMacSystemFont,Inter,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:#533AFD;font-weight:510;text-decoration:none}
+svg{flex-shrink:0}
+.sandbox{display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:44px;padding:4px 20px;background:#0E3359;color:#fff}
+.sandbox strong{font-weight:590}
+.sandbox strong,.sandbox button{flex:0 0 180px}
+.sandbox button{border:0;border-radius:6px;padding:5px 10px;background:#533AFD;color:#fff;font:inherit;font-weight:590}
+.shell{display:flex}
+aside{display:flex;flex-direction:column;width:240px;flex-shrink:0;border-right:1px solid #D4DEE9}
+.account{display:flex;align-items:center;gap:8px;height:60px;padding:0 20px;font-size:12px;line-height:16px}
+.account strong{font-weight:590}
+.avatar{display:flex;align-items:center;justify-content:center;width:24px;height:24px;border-radius:6px;background:#F4F7FA;color:#3C4F69}
+.chev{display:flex;margin-left:auto;color:#3C4F69}
+nav{padding:20px 20px 0}
+.nav{display:flex;align-items:center;height:30px;border-radius:6px;color:#3C4F69;font-weight:400}
+.nav .ico{display:flex;width:32px;padding-left:4px}
+.nav.active{color:#533AFD;font-weight:590}
+.group{padding:26px 0 4px;font-size:12px;line-height:20px;color:#50617A}
+.developers{margin-top:auto;padding:8px 20px;border-top:1px solid #D4DEE9}
+main{flex:1;min-width:0;padding:0 40px 40px}
+.topbar{display:flex;align-items:center;height:60px}
+.search{display:flex;align-items:center;gap:8px;width:360px;max-width:100%;height:36px;padding:0 12px;border-radius:8px;background:#F4F7FA;color:#50617A}
+/* 12-column grid from the inventory table: w = columns, h = rows */
+.panels{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));grid-auto-rows:88px;gap:16px;padding-top:16px}
+.panel{position:relative;display:flex;flex-direction:column;gap:8px;min-width:0;padding:16px 20px;border:1px solid #D4DEE9;border-radius:8px;background:#fff}
+.panel[hidden]{display:none}
+.w12{grid-column:span 12}.w6{grid-column:span 6}
+.h1{grid-row:span 1}.h2{grid-row:span 2}.h3{grid-row:span 3}.h4{grid-row:span 4}
+.head{display:flex;justify-content:space-between;align-items:center;gap:16px}
+h2{font-size:14px;line-height:20px;font-weight:590}
+.text{color:#3C4F69}
+.big{font-size:28px;line-height:36px;font-weight:590;font-variant-numeric:tabular-nums}
+.setup{flex-direction:row;align-items:center;justify-content:space-between;gap:16px;background:#F4F7FA}
+.dismiss{width:32px;height:32px;flex-shrink:0;border:0;border-radius:6px;background:transparent;color:#3C4F69;font:20px/1 inherit;font-family:inherit;cursor:pointer}
+.chart{display:block;width:100%;height:100%}
+.plot{display:block;flex:1;min-height:0}
+.legend{color:#50617A}
+.bottom{margin-top:auto;align-self:flex-start}
+/* whole-card click target */
+.cover{color:inherit;font-weight:inherit}
+.cover::after{content:"";position:absolute;inset:0;border-radius:8px}
+.clickable:focus-within{outline:2px solid #533AFD;outline-offset:2px}
+.list{list-style:none}
+.list li{display:flex;align-items:center;justify-content:space-between;gap:16px;height:56px;border-top:1px solid #D4DEE9}
+.list a{display:flex;justify-content:space-between;width:100%;color:#1A2C44;font-weight:400;font-variant-numeric:tabular-nums;line-height:56px}
+.ghost{width:160px;height:10px;border-radius:5px;background:#EAF0F6}
+.ghost.short{width:72px}
+a:focus-visible,button:focus-visible{outline:2px solid #533AFD;outline-offset:2px}
+@media (hover:hover) and (pointer:fine){.clickable:hover{border-color:#B6A9FF}.dismiss:hover{background:#E3E9F0}.list a:hover{color:#533AFD}}
+/* payday hierarchy: rank 1 leads, ranks 9-11 recede */
+.hero{justify-content:space-between;gap:4px;padding:18px 32px;border:2px solid #533AFD;background:#F5F3FF}
+.hero h2{font-size:20px;line-height:28px}
+.money{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.money>div+div{padding-left:24px;border-left:1px solid #D6CEFF}
+.money dt{color:#3C4F69}
+.money dd{font-size:28px;line-height:48px;font-weight:590;font-variant-numeric:tabular-nums}
+.money dd span{font-size:14px;font-weight:400;color:#3C4F69}
+.money dd.unknown{color:#50617A}
+.money dd.none{font-size:20px;color:#3C4F69}
+.hero .money dd.big{font-size:44px;line-height:48px;font-weight:700;letter-spacing:-.01em}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.message{font-size:16px;line-height:24px}
+.nowrap,.money dd.big{white-space:nowrap}
+.hero.alert{background:#FFF2F4;border-color:#B3093C}
+.alert .money>div+div{border-color:#F8C3CD}
+.alert .money dd.big,.alert .money dd.bad{color:#B3093C}
+.quiet{background:#F4F7FA;border-color:#F4F7FA}
+.quiet .big{font-size:20px;line-height:28px}
+.line{flex-direction:row;align-items:center;justify-content:space-between;gap:16px}
+@media (max-width:900px){.hero{grid-row:span 4;padding:16px}.money{grid-template-columns:minmax(0,1fr);gap:4px}.money>div{display:flex;justify-content:space-between;align-items:center}.money>div+div{padding:0;border:0}.hero .money dd.big{font-size:32px}aside{display:none}main{padding:0 16px 24px}.w6{grid-column:span 12}.sandbox span{display:none}}
+</style>
+</head>
+<body>
+<header class="sandbox"><strong>Sandbox</strong><span>You're testing in a sandbox – your place to experiment with Stripe functionality.</span><button>Verify your business</button></header>
+<div class="shell">
+<aside>
+<div class="account"><span class="avatar">M</span><span><strong>Test mode</strong><br><strong>Maria's Bakery</strong></span><span class="chev"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 6.500 3 3 3-3"/></svg></span></div>
+<nav><a href="#" class="nav active" aria-current="page"><span class="ico"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 7 8 2.500 13.500 7v6.500h-11z"/><path d="M6.500 13.500v-4h3v4"/></svg></span><span>Home</span></a><a href="#" class="nav"><span class="ico"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.500 3h11M2.500 6.500h8M2.500 10h4"/><circle cx="11" cy="11.500" r="2.500"/></svg></span><span>Balances</span></a><a href="#" class="nav"><span class="ico"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5.500h10L10.500 3M13 10.500H3L5.500 13"/></svg></span><span>Transactions</span></a><a href="#" class="nav"><span class="ico"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="5" r="2.700"/><path d="M2.800 14c.6-3 2.600-4.2 5.200-4.2s4.600 1.200 5.200 4.2"/></svg></span><span>Customers</span></a><a href="#" class="nav"><span class="ico"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 1.800 13.800 5v6L8 14.200 2.200 11V5z"/><path d="M2.200 5 8 8.200 13.800 5M8 8.200v6"/></svg></span><span>Product catalogue</span></a><div class="group">Shortcuts</div><a href="#" class="nav"><span class="ico"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="8" r="6"/><path d="M8 4.800V8l2 1.500"/></svg></span><span>Payouts</span></a><div class="group">Products</div><a href="#" class="nav"><span class="ico"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2 14 5.200 8 8.400 2 5.200z"/><path d="m2 9.500 6 3.200 6-3.200"/></svg></span><span>Connect</span><span class=chev><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 6.500 3 3 3-3"/></svg></span></a><a href="#" class="nav"><span class="ico"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="3.500" width="12" height="10" rx="2"/><path d="M10 8.500h4"/></svg></span><span>Payments</span><span class=chev><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 6.500 3 3 3-3"/></svg></span></a><a href="#" class="nav"><span class="ico"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 2.500h9v5M3 2.500v11h4"/><path d="M5.500 6h4"/><circle cx="11" cy="11.500" r="2.500"/></svg></span><span>Billing</span><span class=chev><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 6.500 3 3 3-3"/></svg></span></a><a href="#" class="nav"><span class="ico"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.500 2.500v11h11M6 10.500v-3M9 10.500v-6M12 10.500v-4"/></svg></span><span>Reporting</span><span class=chev><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 6.500 3 3 3-3"/></svg></span></a><a href="#" class="nav"><span class="ico"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="4.500" height="4.500" rx="1"/><rect x="2" y="9.500" width="4.500" height="4.500" rx="1"/><rect x="9.500" y="9.500" width="4.500" height="4.500" rx="1"/><path d="M11.750 2v4.500M9.500 4.250H14"/></svg></span><span>Apps</span><span class=chev><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 6.500 3 3 3-3"/></svg></span></a><a href="#" class="nav"><span class="ico"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h.01M8 8h.01M13 8h.01" stroke-width="2.400"/></svg></span><span>More</span><span class=chev><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 6.500 3 3 3-3"/></svg></span></a></nav>
+<div class="developers"><a href="#" class="nav"><span class="ico"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="1.800" y="2.500" width="12.400" height="11" rx="2"/><path d="m4.800 6 2 2-2 2M8.500 10.500h3"/></svg></span><span>Developers</span></a></div>
+</aside>
+<main>
+<div class="topbar"><div class="search"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="7" cy="7" r="4.500"/><path d="m10.500 10.500 3 3"/></svg>Search</div></div>
+<div class="panels">
+<section class="panel w12 h2 hero" data-rank="1" data-panel="9" data-component="BalanceSummaryCard" aria-labelledby="p9"><div class="head"><h2 id="p9">Balance</h2><a href="#balances">View balances</a></div><dl class="money"><div><dt>Available</dt><dd class="big">$0.00</dd></div><div><dt>Pending</dt><dd>$1,250.00</dd></div><div><dt>Next payout</dt><dd class="none">No upcoming payouts</dd></div></dl><p class="message">$1,250.00 is in your balance but still pending. It becomes available on Dec 4. No action needed.</p></section>
+<section class="panel w12 h4 " data-rank="2" data-panel="11" data-component="ActivityFeed" aria-labelledby="p11"><div class="head"><h2 id="p11">Recent activity</h2></div><ul class="list"><li><a href="#charge-harbor-cafe"><span>Harbor Café</span><span>$2,310.00</span></a></li><li aria-hidden="true"><span class="ghost"></span><span class="ghost short"></span></li><li aria-hidden="true"><span class="ghost"></span><span class="ghost short"></span></li><li aria-hidden="true"><span class="ghost"></span><span class="ghost short"></span></li><li aria-hidden="true"><span class="ghost"></span><span class="ghost short"></span></li></ul></section>
+<section class="panel w6 h2 " data-rank="3" data-panel="10" data-component="MetricCard" aria-labelledby="p10"><div class="head"><h2 id="p10">Disputes</h2><a href="#disputes">Disputes</a></div><p class="big">No disputes need a response</p></section>
+<section class="panel w6 h2 " data-rank="4" data-panel="8" data-component="MetricCard" aria-labelledby="p8"><div class="head"><h2 id="p8">Failed payments</h2><a href="#payments-failed">Payments</a></div><p class="big">2 failed payments</p><p class="text">Card declined · Last 7 days</p></section>
+<section class="panel w6 h2 clickable" data-rank="5" data-panel="6" data-component="MetricCard" aria-labelledby="p6"><div class="head"><h2 id="p6"><a class="cover" href="#payments-succeeded">Successful payments</a></h2></div><ul class="list"><li><span>$18.50 · Succeeded · Croissant box</span></li></ul></section>
+<section class="panel w6 h2 clickable" data-rank="6" data-panel="5" data-component="MetricCard" aria-labelledby="p5"><div class="head"><h2 id="p5"><a class="cover" href="#report-net-volume">Net volume</a></h2></div><p class="big">—</p><p class="text">This month, after refunds and fees</p></section>
+<section class="panel w12 h2 " data-rank="7" data-panel="2" data-component="VolumeChartCard" aria-labelledby="p2"><div class="head"><h2 id="p2">Today</h2></div><p class="legend">Gross volume $1,284.60 (solid) · Yesterday $1,102.15 (dashed)</p><a class="plot" href="#payments-today" aria-label="Open payments filtered to today"><svg class="chart" viewBox="0 0 100 40" preserveAspectRatio="none" aria-hidden="true"><path d="M0 38 L20 32 L40 24 L60 18 L80 10 L100 3" fill="none" stroke="#533AFD" stroke-width="2" vector-effect="non-scaling-stroke"/><path d="M0 38 L20 34 L40 29 L60 21 L80 17 L100 9" fill="none" stroke="#8792A2" stroke-width="2" vector-effect="non-scaling-stroke" stroke-dasharray="4 4"/></svg></a></section>
+<section class="panel w6 h2 clickable quiet" data-rank="8" data-panel="4" data-component="MetricCard" aria-labelledby="p4"><div class="head"><h2 id="p4"><a class="cover" href="#report-gross-volume">Gross volume</a></h2></div><p class="big">—</p><p class="text">This month, before refunds and fees</p></section>
+<section class="panel w6 h2 clickable quiet" data-rank="9" data-panel="7" data-component="MetricCard" aria-labelledby="p7"><div class="head"><h2 id="p7"><a class="cover" href="#customers">New customers</a></h2></div><p class="big">12</p><p class="text">This week</p></section>
+<section class="panel w12 h1 line quiet" data-rank="10" data-panel="3" data-component="PromoCard" aria-labelledby="p3"><div class="head"><h2 id="p3">Recommendations</h2></div><p class="text">New: send invoices by text message</p><a href="#product-invoicing">Learn more</a></section>
+<section class="panel w12 h1 setup quiet" data-rank="11" data-panel="1" data-component="SetupGuideBanner" aria-labelledby="p1"><div><h2 id="p1">Setup guide banner</h2><a href="#setup-receipts">Add your business logo to receipts</a></div><button class="dismiss" type="button" aria-label="Dismiss setup guide" onclick="this.closest('section').hidden=true">&times;</button></section>
+</div>
+</main>
+</div>
+</body>
+</html>

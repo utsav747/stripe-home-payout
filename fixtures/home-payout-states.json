@@ -1,0 +1,60 @@
+{
+  "source": "Current Dashboard Home - the 11 Panels Owners See Today.md",
+  "accountId": "acct_test_maria_bakery",
+  "currency": "usd",
+  "note": "'captured' comes from the source notes. 'placeholder' is made-up sample data, not Maria's. null means unknown. Money is in cents. The CSV is not used.",
+  "states": [
+    {
+      "id": "payout_scheduled",
+      "moment": "Payout on its way",
+      "captured": {
+        "balancePanelText": "$312.40 available",
+        "payoutsPageText": "$4,200.00 · In transit",
+        "availableCents": 31240,
+        "payout": { "amountCents": 420000, "status": "in_transit" },
+        "missingOnHome": "The $4,200.00 payout and its arrival date are not on Home"
+      },
+      "placeholder": { "payoutArrivalDate": "2026-11-30" },
+      "unknown": { "pendingCents": null }
+    },
+    {
+      "id": "pending_only",
+      "moment": "Money only pending",
+      "captured": {
+        "balancePanelText": "$0.00 available",
+        "payoutsPageText": "No upcoming payouts",
+        "availableCents": 0,
+        "payout": null,
+        "missingOnHome": "The pending amount and the date it becomes available. The money looks gone"
+      },
+      "placeholder": { "pendingCents": 125000, "pendingAvailableOn": "2026-12-01" },
+      "unknown": {}
+    },
+    {
+      "id": "no_payout",
+      "moment": "Nothing scheduled",
+      "captured": {
+        "balancePanelText": "$ available",
+        "payoutsPageText": "No upcoming payouts",
+        "payout": null,
+        "missingOnHome": "Any reason why no payout is scheduled"
+      },
+      "placeholder": { "availableCents": 8500 },
+      "unknown": { "pendingCents": null, "noPayoutReason": null }
+    },
+    {
+      "id": "negative_after_refund",
+      "moment": "Morning after the catering refund",
+      "captured": {
+        "balancePanelText": "-$1,874.55",
+        "balancePanelStyle": "grey, with no label or explanation",
+        "payoutsPageText": "Canceled",
+        "availableCents": -187455,
+        "payout": { "status": "canceled" },
+        "missingOnHome": "Why the balance is negative, why the payout was canceled, and when payouts start again"
+      },
+      "placeholder": { "payoutsResumeDate": "2026-12-04" },
+      "unknown": { "pendingCents": null, "refundAmountCents": null, "canceledPayoutAmountCents": null }
+    }
+  ]
+}

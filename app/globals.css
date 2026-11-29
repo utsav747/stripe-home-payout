@@ -1,0 +1,101 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  min-width: 320px;
+  background: #fff;
+  color: #1a2c44;
+  font: 14px/20px "SF Pro Text", "SF Pro", -apple-system, BlinkMacSystemFont, Inter, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+main {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 24px 16px;
+}
+
+h1 {
+  margin-bottom: 16px;
+  font-size: 24px;
+  line-height: 32px;
+}
+
+h2 {
+  font-size: 14px;
+}
+
+.panel {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 16px 20px;
+  border: 1px solid #d4dee9;
+  border-radius: 8px;
+}
+
+.money {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+}
+
+.money > div + div {
+  padding-left: 24px;
+  border-left: 1px solid #d6ceff;
+}
+
+.money dt {
+  color: #3c4f69;
+}
+
+.money dd {
+  font-size: 32px;
+  line-height: 48px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.money dd span {
+  display: block;
+  color: #3c4f69;
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 400;
+}
+
+.money dd.none {
+  color: #3c4f69;
+  font-size: 20px;
+}
+
+.alert .money > div + div {
+  border-color: #f8c3cd;
+}
+
+.alert [data-field="available_balance"],
+.alert .money dd.canceled {
+  color: #b3093c;
+}
+
+.message {
+  font-size: 16px;
+  line-height: 24px;
+}
+
+@media (max-width: 640px) {
+  .money {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+  }
+
+  .money > div + div {
+    padding-left: 0;
+    border-left: 0;
+  }
+}

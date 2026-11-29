@@ -1,2 +1,18 @@
 # Environment variables
 .env
+
+# Dependencies and build output
+node_modules/
+.next/
+next-env.d.ts
+*.tsbuildinfo
+
+# Test output
+test-results/
+playwright-report/
+
+# macOS
+.DS_Store
+
+# Python
+__pycache__/
